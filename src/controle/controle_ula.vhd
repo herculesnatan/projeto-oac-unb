@@ -69,6 +69,16 @@ begin
                     when "010" =>
                         Controle <= "0111"; -- SLTI
 
+                    when "001" =>
+                        Controle <= "1001"; -- SLLI
+
+                    when "101" =>
+                        if Funct7 = '1' then
+                            Controle <= "1011"; -- SRAI
+                        else
+                            Controle <= "1010"; -- SRLI
+                        end if;
+
                     when others =>
                         Controle <= "0010";
                 end case;
